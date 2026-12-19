@@ -1,12 +1,15 @@
 import os
 from pathlib import Path
 
+# Result first, team second, pain removed last -- that ordering is the hook.
 FORMULA = "{specific_result} for {their_team} without {painful_thing}?"
-EXAMPLE = dict(specific_result="3 fewer no-shows weekly", their_team="your clinic's front desk", painful_thing="new software")
+EXAMPLE = dict(specific_result="3 fewer no-shows a week", their_team="your clinic's front desk", painful_thing="new software")
 
 def render(template, values):
     filled = template.format(**values)
-    return f"Formula: {template} Example: {filled}"
+    text = f"Formula: {template} Example: {filled}"
+    assert "\n" not in text
+    return text
 
 if __name__ == "__main__":
     text = render(FORMULA, EXAMPLE)
